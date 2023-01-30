@@ -1,0 +1,36 @@
+Scenarios are used to specify inputs which a user may wish to explore through a sensitivity analysis.
+
+## Scenario inputs file
+
+An example entry for the scenario inputs file is given below:
+
+```yaml
+---
+################################################################################
+# scenarios.yaml - The scenarios being considered.                             #
+#                                                                              #
+# Author: Ben Winchester                                                       #
+# Copyright: Ben Winchester, 2023                                              #
+# Date created: 30/01/2023                                                     #
+# License: Open source                                                         #
+################################################################################
+
+scenarios:
+- battery: default_battery  # Name of the battery, must be in `inputs/storage`
+  fractional_grid_cost_change: 0.0  # Fractional change to the grid price
+  fractional_pv_cost_change: 0.0  # Fractional change to the PV cost
+  fractional_pvt_cost_change: 0.0  # Fractional change to the PV-T cost
+  fractional_st_cost_change: 0.0  # Fractional change to the solar-thermal cost
+  grid_cost_scheme: uae  # Gives the name of the grid cost scheme
+  heat_exchanger_efficiency: 0.4  # System efficiency, 0-1
+  heat_pump: ammonia  # Name of the heat pump
+  hot_water_tank: hot_water_tank  # Name of the hot-water tank
+  htf_heat_capacity: 4182.0  # [J/kgK]
+  inverter_cost: 200  # [USD/kW]
+  name: default_uae  # Name of the scenario
+  plant: joo_med_24_hour  # Name of the desalination plant to use
+  pv: lg_solar_330_wpcello  # Name of the PV panel, must be in `inputs/solar`
+  pv_degradation_rate: 0.011  # Annual degradation rate of the PV collectors
+  pv_t: dualsun_spring_300m_insulated  # Name of the PV-T collector, ditto
+  solar_thermal: eurotherm_solar_pro_20r  # Name of the solar-thermal collector
+```
